@@ -158,13 +158,13 @@ def scene():
     ellipse(430, 262, 30, 20, DOG_CREAM)          # paw-print badge
     for dx, dy in ((-34, -16), (-12, -26), (12, -26), (34, -16)):
         ellipse(430 + dx, 262 + dy, 9, 12, DOG_CREAM)
-    # Focused face: brows angled down, eyes on the cup (down-right).
+    # Focused face: brows angled down, eyes dropped to the cup.
     thick_line([(316, 420), (384, 442)], 15, ORANGE_DARK)
     thick_line([(544, 420), (476, 442)], 15, ORANGE_DARK)
-    ellipse(356, 470, 25, 30, INK)
-    ellipse(504, 470, 25, 30, INK)
-    ellipse(372, 488, 8, 10, WHITE)               # pupils look down-right
-    ellipse(520, 488, 8, 10, WHITE)
+    ellipse(374, 492, 25, 30, INK)                # gaze down-right,
+    ellipse(522, 492, 25, 30, INK)                # toward the pour
+    ellipse(364, 478, 8, 10, WHITE)               # catchlights stay up-left
+    ellipse(512, 478, 8, 10, WHITE)
     # One bead of concentration sweat by the right ear.
     polygon([(640, 372), (622, 404), (658, 404)], (140, 196, 224))
     ellipse(640, 406, 18, 16, (140, 196, 224))
@@ -173,6 +173,8 @@ def scene():
     thick_line([(430, 580), (430, 598)], 7, INK)  # determined mouth
     thick_line([(430, 598), (404, 610)], 7, INK)
     thick_line([(430, 598), (456, 610)], 7, INK)
+    ellipse(430, 618, 17, 13, PINK)               # tongue-tip of effort
+    thick_line([(430, 608), (430, 626)], 4, (214, 128, 116))
     ellipse(286, 548, 34, 20, PINK)               # blush
     ellipse(574, 548, 34, 20, PINK)
 
@@ -185,6 +187,10 @@ def scene():
     ellipse(430, 676, 15, 15, (150, 44, 38))
     rect(452, 756, 58, 30, WHITE)
     ellipse(481, 771, 10, 8, ORANGE)
+    # Apron pocket with a stitched rim.
+    rect(376, 880, 108, 96, TEAL_DARK)
+    rect(384, 888, 92, 80, TEAL)
+    rect(384, 896, 92, 6, TEAL_DARK)
 
     # Left paw resting on the counter.
     thick_line([(300, 740), (238, 824)], 58, ORANGE)
@@ -198,34 +204,37 @@ def scene():
     polygon([(668, 540), (776, 512), (796, 640), (700, 668)], STEEL)
     polygon([(668, 540), (776, 512), (782, 548), (676, 576)], STEEL_DARK)
     polygon([(776, 512), (824, 540), (782, 560)], STEEL)
+    # Milk surface at the tilted mouth, and a brushed-steel highlight.
+    polygon([(686, 552), (766, 532), (770, 544), (692, 564)], MILK)
+    thick_line([(724, 576), (738, 646)], 14, (206, 214, 220))
     ring(676, 596, 30, 38, 13, STEEL_DARK)
+    # Paw toes wrapped over the handle, so the grip reads.
+    for dy in (-22, 0, 22):
+        ellipse(660, 596 + dy, 15, 11, DOG_CREAM)
 
     # The pour: a white stream from spout to cup.
     thick_line([(818, 548), (806, 620), (788, 700), (778, 748)], 11, MILK)
     ellipse(778, 752, 20, 8, MILK)
 
-    # Ceramic cup and saucer on the counter.
+    # Ceramic cup and saucer on the counter, grounded by a shadow.
+    ellipse(764, 838, 146, 20, WOOD_DARK)
     ellipse(764, 826, 132, 26, (226, 218, 204))
     polygon([(656, 742), (872, 742), (838, 824), (690, 824)], WHITE)
     ring(884, 782, 34, 34, 15, WHITE)
     ellipse(764, 742, 108, 30, COFFEE)
+    ring(764, 742, 92, 24, 5, MILK)               # crema ring
     # Latte-art heart: two lobes and a point, in steamed milk.
     ellipse(736, 736, 30, 17, MILK)
     ellipse(792, 736, 30, 17, MILK)
     polygon([(712, 740), (816, 740), (764, 772)], MILK)
-    ellipse(764, 738, 12, 8, COFFEE)
-    # Steam curls, kept clear of the pitcher and the stream.
-    for x0 in (700, 738):
-        pts = [(x0 + 13 * math.sin(t / 9.0), 700 - t) for t in range(0, 66, 6)]
-        thick_line(pts, 8, (255, 255, 255))
     # A second, smaller cup waiting its turn at the counter's edge.
     ellipse(120, 884, 58, 14, (226, 218, 204))
     polygon([(72, 836), (168, 836), (152, 882), (88, 882)], TEAL)
     ellipse(120, 836, 48, 13, COFFEE)
     ring(176, 858, 16, 16, 9, TEAL)
 
-    # Coffee beans scattered by the saucer.
-    for x, y in ((596, 856), (640, 884), (902, 872), (946, 846), (612, 912)):
+    # Coffee beans scattered on the counter top, by the saucer.
+    for x, y in ((604, 834), (638, 848), (618, 856)):
         ellipse(x, y, 17, 12, COFFEE)
         thick_line([(x - 12, y), (x + 12, y)], 4, (84, 50, 28))
 
